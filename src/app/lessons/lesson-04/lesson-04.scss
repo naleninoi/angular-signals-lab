@@ -1,0 +1,19 @@
+:host {
+    display: block;
+}
+.lesson {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    gap: 24px;
+}
+header, section {
+    min-width: 0;
+}
+h1, h2 {
+    margin: 0 0 12px;
+}
+a {
+    color: #2563eb;
+}

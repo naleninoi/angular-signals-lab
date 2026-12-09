@@ -21,6 +21,10 @@ export const routes: Routes = [
         loadComponent: () => import('./lessons/lesson-03/lesson-03').then(m => m.Lesson03)
     },
     {
+        path: 'lesson-04',
+        loadComponent: () => import('./lessons/lesson-04/lesson-04').then(m => m.Lesson04)
+    },
+    {
         path: '**',
         redirectTo: ''
     }

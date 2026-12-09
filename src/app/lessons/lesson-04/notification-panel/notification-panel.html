@@ -1,0 +1,17 @@
+<div class="panel">
+    <div class="summary">
+        <span class="label">Непрочитанные</span>
+        <strong class="metric">{{ unread }}</strong>
+        <span class="status">{{ status }}</span>
+    </div>
+    <div class="actions">
+        <button type="button" (click)="addNow()">Добавить сразу</button>
+        <button type="button" (click)="addLater()" [disabled]="pending">Добавить через 1,5 с</button>
+        <button type="button" (click)="markAllRead()">Прочитать все</button>
+        <button type="button" (click)="toggleDetails()">{{ showDetails ? 'Скрыть' : 'Показать' }} детали</button>
+    </div>
+    @if (showDetails) {
+        <div class="details">Ожидается уведомление: {{ pending ? 'да' : 'нет' }}</div>
+    }
+    <p class="hint">Учебная заготовка: обработчики пока не реализованы.</p>
+</div>
