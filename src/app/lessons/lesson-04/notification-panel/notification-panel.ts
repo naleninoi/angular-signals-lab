@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 
 @Component({
     selector: 'app-notification-panel',
@@ -9,19 +9,17 @@ export class NotificationPanel {
     private readonly destroyRef = inject(DestroyRef);
     private timer: ReturnType<typeof setTimeout> | null = null;
 
-    // TODO: преобразовать состояние в signals.
-    public unread = 0;
-    public pending = false;
-    public showDetails = true;
+    public readonly unread = signal(0);
+    public readonly pending = signal(false);
+    public readonly showDetails = signal(true);
 
-    // TODO: заменить getter на computed.
-    public get status(): string {
-        if (this.pending) {
+    public readonly status = computed(() => {
+        if (this.pending()) {
             return 'Ожидание уведомления';
         }
 
-        return this.unread > 0 ? 'Есть непрочитанные' : 'Нет уведомлений';
-    }
+        return this.unread() > 0 ? 'Есть непрочитанные' : 'Нет уведомлений';
+    });
 
     constructor() {
         this.destroyRef.onDestroy(() => {
@@ -32,20 +30,26 @@ export class NotificationPanel {
     }
 
     public addNow(): void {
-        // TODO: реализовать добавление уведомления.
+        this.unread.update(value => value + 1);
     }
 
     public addLater(): void {
-        // TODO: не запускать повторный таймер, пока pending === true.
-        // TODO: установить pending и запланировать добавление через 1500 мс.
-        // Присвоить идентификатор таймера полю timer, а после callback — null.
+        if (this.pending()) {
+            return;
+        }
+        this.pending.set(true);
+        this.timer = setTimeout(() => {
+            this.addNow();
+            this.pending.set(false);
+            this.timer = null;
+        }, 1500);
     }
 
     public markAllRead(): void {
-        // TODO: сбросить число непрочитанных.
+        this.unread.set(0);
     }
 
     public toggleDetails(): void {
-        // TODO: переключить видимость подробностей.
+        this.showDetails.update(value => !value);
     }
 }
