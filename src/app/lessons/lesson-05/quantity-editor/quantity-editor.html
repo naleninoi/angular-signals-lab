@@ -1,0 +1,12 @@
+<div class="editor">
+    <!-- TODO: вывод заголовка из обязательного input -->
+    <h3>Редактор количества</h3>
+    <div class="counter">
+        <button aria-label="Уменьшить" (click)="decrease()">−</button>
+        <!-- TODO: вывести текущее значение model -->
+        <strong>—</strong>
+        <button aria-label="Увеличить" (click)="increase()">+</button>
+    </div>
+    <!-- TODO: отключать кнопки на границах диапазона -->
+    <button class="confirm" (click)="confirm()">Подтвердить</button>
+</div>

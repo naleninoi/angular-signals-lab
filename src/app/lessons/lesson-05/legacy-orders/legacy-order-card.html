@@ -1,0 +1,8 @@
+<article [class.completed]="order.completed">
+    <div>
+        <h3>{{ order.title }}</h3>
+        <p>{{ order.quantity }} × {{ order.price }} ₽ = {{ total }} ₽</p>
+        <small>{{ order.completed ? 'Выполнен' : 'Ожидает выполнения' }}</small>
+    </div>
+    <button (click)="complete()" [disabled]="order.completed">Выполнить</button>
+</article>

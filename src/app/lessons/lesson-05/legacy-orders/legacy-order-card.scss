@@ -1,0 +1,5 @@
+article { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 14px; border: 1px solid #d9e0ea; border-radius: 8px; }
+article.completed { background: #edf8ef; border-color: #a4d5ad; }
+h3, p { margin: 0 0 6px; }
+button { background: #245cba; color: #fff; border: 0; padding: 9px 14px; border-radius: 6px; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }

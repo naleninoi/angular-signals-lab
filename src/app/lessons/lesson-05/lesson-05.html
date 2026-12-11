@@ -1,0 +1,20 @@
+<main>
+    <h1>Урок 5. Signal Inputs и компоненты</h1>
+    <section>
+        <h2>1. Редактор количества</h2>
+        <p>Количество в родителе: {{ quantity() }}</p>
+        <p>Максимум: {{ maxQuantity() }}</p>
+        <div class="actions">
+            <button (click)="quantity.set(1)">Сбросить количество</button>
+            <button (click)="maxQuantity.set(5)">Максимум 5</button>
+            <button (click)="maxQuantity.set(10)">Максимум 10</button>
+        </div>
+        <!-- TODO: подключить input, model и output редактора -->
+        <app-quantity-editor />
+        <p aria-live="polite">{{ message() }}</p>
+    </section>
+    <section>
+        <h2>2. Список заказов — legacy</h2>
+        <app-legacy-orders />
+    </section>
+</main>

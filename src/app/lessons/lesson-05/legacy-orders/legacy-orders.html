@@ -1,0 +1,11 @@
+<div class="summary">
+    <strong>Выполнено: {{ completedCount }} из {{ orders.length }}</strong>
+    <button (click)="increaseFirstQuantity()">Добавить единицу в первый заказ</button>
+</div>
+<div class="orders">
+    @for (order of orders; track order.id) {
+        <app-legacy-order-card
+            [order]="order"
+            (completeRequested)="completeOrder($event)" />
+    }
+</div>
