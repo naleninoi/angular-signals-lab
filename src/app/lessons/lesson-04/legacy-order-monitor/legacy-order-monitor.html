@@ -1,19 +1,19 @@
 <div class="panel">
     <div class="stats">
-        <div><span class="label">Заказов</span><strong class="metric">{{ orders.length }}</strong></div>
-        <div><span class="label">В работе</span><strong class="metric">{{ pendingCount }}</strong></div>
-        <div><span class="label">Общая сумма</span><strong class="metric">{{ totalAmount }} ₽</strong></div>
+        <div><span class="label">Заказов</span><strong class="metric">{{ orders().length }}</strong></div>
+        <div><span class="label">В работе</span><strong class="metric">{{ pendingOrders().length }}</strong></div>
+        <div><span class="label">Общая сумма</span><strong class="metric">{{ totalAmount() }} ₽</strong></div>
     </div>
     <div class="actions">
-        <button type="button" (click)="requestOrder()" [disabled]="loading">
-            {{ loading ? 'Загрузка…' : 'Получить заказ через 1,5 с' }}
+        <button type="button" (click)="requestOrder()" [disabled]="loading()">
+            {{ loading() ? 'Загрузка…' : 'Получить заказ через 1,5 с' }}
         </button>
         <button type="button" (click)="toggleFilter()">
-            {{ onlyPending ? 'Показать все' : 'Только незавершённые' }}
+            {{ onlyPending() ? 'Показать все' : 'Только незавершённые' }}
         </button>
     </div>
     <ul class="orders">
-        @for (order of visibleOrders; track order.id) {
+        @for (order of visibleOrders(); track order.id) {
             <li>
                 <div><strong>№{{ order.id }} · {{ order.customer }}</strong><p>{{ order.amount }} ₽</p></div>
                 <button type="button" [class.completed]="order.completed" (click)="toggleCompleted(order)">
